@@ -77,7 +77,7 @@ clear
 echo ""
 sleep 0.1
 
-printf "  ${ORANGE}${BOLD}SUPPLY-CHAIN-LAB${NC}  ${GRAY}v1.0 — initializing...${NC}\n\n"
+printf "  ${ORANGE}${BOLD}HACKSTRAL${NC}  ${GRAY}v1.0 — initializing...${NC}\n\n"
 
 boot_line "Mounting isolated bridge network"
 boot_line "Spawning docker environment (8 containers)"
@@ -92,14 +92,18 @@ progress "Placing 12 flags across environment  "
 echo ""
 sleep 0.2
 
+echo ""
+echo -e "                        ${GRAY}— welcome to —${NC}"
+echo ""
 echo -e "${BOLD}"
-echo -e "\033[38;5;226m  ██████╗ ███████╗██████╗     ████████╗███████╗ █████╗ ███╗   ███╗${NC}"
-echo -e "\033[38;5;220m  ██╔══██╗██╔════╝██╔══██╗       ██╔══╝██╔════╝██╔══██╗████╗ ████║${NC}"
-echo -e "\033[38;5;214m  ██████╔╝█████╗  ██║  ██║       ██║   █████╗  ███████║██╔████╔██║${NC}"
-echo -e "\033[38;5;208m  ██╔══██╗██╔══╝  ██║  ██║       ██║   ██╔══╝  ██╔══██║██║╚██╔╝██║${NC}"
-echo -e "\033[38;5;202m  ██║  ██║███████╗██████╔╝       ██║   ███████╗██║  ██║██║ ╚═╝ ██║${NC}"
-echo -e "\033[38;5;196m  ╚═╝  ╚═╝╚══════╝╚═════╝        ╚═╝   ╚══════╝╚═╝  ╚═╝╚═╝     ╚═╝${NC}"
-echo -e "           ${BOLD}${WHITE}SUPPLY CHAIN ATTACK LAB${NC}  ${GRAY}—${NC}  ${RED}${BOLD}RED TEAM EXERCISE${NC}"
+echo -e "\033[38;5;226m  ██╗  ██╗ █████╗  ██████╗██╗  ██╗███████╗████████╗██████╗  █████╗ ██╗     ${NC}"
+echo -e "\033[38;5;220m  ██║  ██║██╔══██╗██╔════╝██║ ██╔╝██╔════╝╚══██╔══╝██╔══██╗██╔══██╗██║     ${NC}"
+echo -e "\033[38;5;214m  ███████║███████║██║     █████╔╝ ███████╗   ██║   ██████╔╝███████║██║     ${NC}"
+echo -e "\033[38;5;208m  ██╔══██║██╔══██║██║     ██╔═██╗ ╚════██║   ██║   ██╔══██╗██╔══██║██║     ${NC}"
+echo -e "\033[38;5;202m  ██║  ██║██║  ██║╚██████╗██║  ██╗███████║   ██║   ██║  ██║██║  ██║███████╗${NC}"
+echo -e "\033[38;5;196m  ╚═╝  ╚═╝╚═╝  ╚═╝ ╚═════╝╚═╝  ╚═╝╚══════╝   ╚═╝   ╚═╝  ╚═╝╚═╝  ╚═╝╚══════╝${NC}"
+echo ""
+echo -e "              ${GRAY}Supply Chain Attack  —  CTF Edition${NC}"
 echo ""
 sleep 0.2
 
@@ -111,7 +115,7 @@ printf "${CYAN}[AIRGAPPED]${NC}  "
 sleep 0.12
 printf "${GREEN}[DOCKER]${NC}  "
 sleep 0.12
-printf "${PURPLE}[SIMULATED]${NC}\n"
+printf "${PURPLE}[HACKSTRAL CTF]${NC}\n"
 
 pause
 
