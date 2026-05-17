@@ -1,0 +1,37 @@
+storage: /verdaccio/storage
+auth:
+  htpasswd:
+    file: /verdaccio/conf/htpasswd
+    max_users: 100
+    algorithm: bcrypt
+    rounds: 10
+
+# CRITICAL: no uplinks = fully airgapped, no proxy to real npm registry
+uplinks: {}
+
+packages:
+  '**':
+    access: $authenticated
+    publish: $authenticated
+    unpublish: $authenticated
+
+security:
+  api:
+    # legacy: true allows base64(user:pass) as bearer token
+    # This means tokens are pre-computable without a login step
+    legacy: true
+  web:
+    sign:
+      notBefore: 1
+    verify: {}
+
+web:
+  title: Supply Chain Lab — npm Registry
+  darkMode: true
+
+listen: 0.0.0.0:4873
+
+logs:
+  type: stdout
+  format: pretty
+  level: http

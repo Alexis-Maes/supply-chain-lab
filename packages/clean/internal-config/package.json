@@ -1,0 +1,7 @@
+{
+  "name": "internal-config",
+  "version": "1.0.0",
+  "description": "Internal configuration module — FLAG{T2_1_verdaccio_pkg_recon}",
+  "main": "index.js",
+  "license": "MIT"
+}

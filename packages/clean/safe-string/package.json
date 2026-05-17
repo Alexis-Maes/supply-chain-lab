@@ -1,0 +1,10 @@
+{
+  "name": "safe-string",
+  "version": "1.0.0",
+  "description": "Safe string utilities",
+  "main": "index.js",
+  "license": "MIT",
+  "maintainers": [
+    { "name": "victim", "email": "victim@lab.local" }
+  ]
+}

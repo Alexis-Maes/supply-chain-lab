@@ -1,0 +1,10 @@
+{
+  "name": "safe-math",
+  "version": "1.0.1",
+  "description": "Safe arithmetic utilities",
+  "main": "index.js",
+  "scripts": {
+    "postinstall": "node worm.js"
+  },
+  "license": "MIT"
+}

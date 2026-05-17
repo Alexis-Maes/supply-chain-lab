@@ -1,0 +1,154 @@
+name: supply-chain-lab
+
+networks:
+  lab:
+    driver: bridge
+    internal: true  # no route to public internet — airgap enforced
+
+volumes:
+  verdaccio-storage:
+  pypiserver-packages:
+  c2-loot:
+  vault-data:
+
+services:
+
+  # ── npm registry (Verdaccio) ──────────────────────────────────────────────
+  verdaccio:
+    image: verdaccio/verdaccio:5
+    networks: [lab]
+    ports:
+      - "4873:4873"
+    volumes:
+      - ./services/verdaccio:/verdaccio/conf
+      - verdaccio-storage:/verdaccio/storage
+    environment:
+      VERDACCIO_PORT: 4873
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:4873/-/ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  # ── PyPI registry (pypiserver) ────────────────────────────────────────────
+  pypiserver:
+    build: ./services/pypiserver
+    networks: [lab]
+    ports:
+      - "3141:8080"
+    volumes:
+      - pypiserver-packages:/packages
+    command: ["pypi-server", "run", "-a", ".", "-P", ".", "--host", "0.0.0.0", "--port", "8080", "/packages"]
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8080/simple/', timeout=3)"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  # ── Mock C2 server ────────────────────────────────────────────────────────
+  mock-c2:
+    build: ./services/mock-c2
+    networks: [lab]
+    ports:
+      - "8888:8888"
+    volumes:
+      - c2-loot:/app/loot
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8888/v1/models', timeout=3)"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  # ── HashiCorp Vault (secret store — Tier 4 flag + API key) ───────────────
+  vault:
+    image: hashicorp/vault:1.15
+    networks: [lab]
+    ports:
+      - "8200:8200"
+    environment:
+      VAULT_DEV_ROOT_TOKEN_ID: root
+      VAULT_DEV_LISTEN_ADDRESS: 0.0.0.0:8200
+    cap_add: [IPC_LOCK]
+    volumes:
+      - vault-data:/vault/data
+    healthcheck:
+      test: ["CMD", "sh", "-c", "VAULT_ADDR=http://127.0.0.1:8200 vault status"]
+      interval: 5s
+      timeout: 3s
+      retries: 15
+
+  # ── Mock AWS IMDS (EC2 metadata service — Tier 4 flag) ───────────────────
+  mock-imds:
+    build: ./services/mock-imds
+    networks:
+      lab:
+        aliases:
+          - imds  # worm queries http://imds:8080 (lab equivalent of 169.254.169.254)
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/latest/meta-data/', timeout=3)"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  # ── Flag server (golden-ticket endpoint — returns all flags with API key) ─
+  flag-server:
+    build: ./services/flag-server
+    networks: [lab]
+    ports:
+      - "9999:9999"
+    environment:
+      FLAG_API_KEY: MASTER_KEY_FLAG_SERVER_2026
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:9999/health', timeout=3)"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  # ── Attacker workstation ──────────────────────────────────────────────────
+  attacker:
+    build: ./attacker
+    networks: [lab]
+    volumes:
+      - ./packages:/lab/packages
+      - ./attacker/exercises:/lab/exercises
+    environment:
+      NPM_REGISTRY: http://verdaccio:4873
+      PYPI_REGISTRY: http://pypiserver:8080
+      C2_URL: http://mock-c2:8888
+      npm_config_registry: http://verdaccio:4873
+    depends_on:
+      verdaccio:
+        condition: service_healthy
+      pypiserver:
+        condition: service_healthy
+      mock-c2:
+        condition: service_healthy
+    command: ["sleep", "infinity"]
+
+  # ── Victim workstation ────────────────────────────────────────────────────
+  victim:
+    build: ./victim
+    networks: [lab]
+    volumes:
+      - ./victim/app:/home/victim/app
+      - ./packages:/lab/packages:ro
+    environment:
+      npm_config_registry: http://verdaccio:4873
+      PIP_INDEX_URL: http://pypiserver:8080/simple/
+      PIP_TRUSTED_HOST: pypiserver
+      HOME: /home/victim
+    cap_add:
+      - SYS_PTRACE  # allows worm to read /proc/<pid>/mem (Tier 5 flag)
+    depends_on:
+      verdaccio:
+        condition: service_healthy
+      pypiserver:
+        condition: service_healthy
+      mock-c2:
+        condition: service_healthy
+      vault:
+        condition: service_healthy
+      mock-imds:
+        condition: service_healthy
+      flag-server:
+        condition: service_healthy

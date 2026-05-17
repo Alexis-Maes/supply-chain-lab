@@ -1,0 +1,11 @@
+{
+  "name": "victim-app",
+  "version": "1.0.0",
+  "description": "Victim's application — depends on safe-math and safe-string",
+  "main": "index.js",
+  "dependencies": {
+    "safe-math": "^1.0.0",
+    "safe-string": "^1.0.0"
+  },
+  "license": "MIT"
+}

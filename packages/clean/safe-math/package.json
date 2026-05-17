@@ -1,0 +1,7 @@
+{
+  "name": "safe-math",
+  "version": "1.0.0",
+  "description": "Safe arithmetic utilities",
+  "main": "index.js",
+  "license": "MIT"
+}
