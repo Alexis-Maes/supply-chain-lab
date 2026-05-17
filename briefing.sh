@@ -111,7 +111,7 @@ printf "${CYAN}[AIRGAPPED]${NC}  "
 sleep 0.12
 printf "${GREEN}[DOCKER]${NC}  "
 sleep 0.12
-printf "${PURPLE}[MISTRAL AI — SIMULATED]${NC}\n"
+printf "${PURPLE}[SIMULATED]${NC}\n"
 
 pause
 

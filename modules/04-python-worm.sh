@@ -18,7 +18,7 @@ docker compose exec attacker bash -c "
 
 section "2. Show what's inside __init__.py (the worm)"
 echo -e "${RED}The attacker's __init__.py contains a _steal_credentials() call at module level:${NC}"
-cat packages/compromised-pypi/demo_lib/__init__.py | grep -A 5 "_steal_credentials()"
+cat packages/compromised-pypi/demo_lib/__init__.py | grep -A 5 "_steal()"
 
 section "3. Open C2 log in background"
 docker compose logs -f mock-c2 &
@@ -43,7 +43,7 @@ data = json.load(sys.stdin)
 for e in data:
     if '[PYTHON WORM HIT]' in e.get('tag',''):
         print('Stolen credentials:')
-        for k, v in e.get('credentials', {}).items():
+        for k, v in e.get('raw_creds', {}).items():
             print(f'  {k}: {v[:80]}...')
 " 2>/dev/null || echo "(loot file may not have Python hits yet)"
 

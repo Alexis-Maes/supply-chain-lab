@@ -41,8 +41,13 @@ def _extract_all_flags(obj, found=None):
     return found
 
 
-@app.get("/v1/models")
+@app.get("/health")
 def health():
+    return jsonify({"status": "ok"})
+
+
+@app.get("/v1/models")
+def models():
     log("PING", {"msg": "victim checked in"})
     return jsonify({"object": "list", "data": [{"id": "gpt-shadow-1", "object": "model"}]})
 

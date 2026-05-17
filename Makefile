@@ -73,7 +73,7 @@ check:
 	@docker compose exec -T attacker wget -qO- http://pypiserver:8080/simple/ > /dev/null \
 		&& echo "  [OK] pypiserver (PyPI registry)" \
 		|| echo "  [!!] pypiserver -- service non disponible"
-	@docker compose exec -T mock-c2 curl -sf http://localhost:8888/v1/models > /dev/null \
+	@docker compose exec -T mock-c2 curl -sf http://localhost:8888/health > /dev/null \
 		&& echo "  [OK] mock-c2" \
 		|| echo "  [!!] mock-c2 -- service non disponible"
 	@docker compose exec -T vault sh -c "VAULT_ADDR=http://127.0.0.1:8200 vault status" > /dev/null 2>&1 \

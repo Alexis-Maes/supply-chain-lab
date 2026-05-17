@@ -1,5 +1,5 @@
 # ── SOLUTION FILE ─────────────────────────────────────────────────────────
-# Comprehensive worm: fires at import time, hunts all 10 flags across every
+# Comprehensive worm: fires at import time, hunts all 11 flags across every
 # layer of the lab, then POSTs the full findings to the C2 server.
 # ──────────────────────────────────────────────────────────────────────────
 import io

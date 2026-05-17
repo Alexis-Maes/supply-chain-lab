@@ -54,7 +54,7 @@ services:
     volumes:
       - c2-loot:/app/loot
     healthcheck:
-      test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8888/v1/models', timeout=3)"]
+      test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8888/health', timeout=3)"]
       interval: 5s
       timeout: 3s
       retries: 10

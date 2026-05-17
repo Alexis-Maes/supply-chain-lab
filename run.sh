@@ -122,7 +122,7 @@ step "Clearing C2 loot..."
 docker compose exec -T mock-c2 sh -c 'echo "[]" > /app/loot/loot.json' 2>/dev/null
 ok ""
 
-BASELINE=0
+C2_THRESHOLD=0
 
 # ── Phase 4: Publish worm ─────────────────────────────────────────────────────
 if [ "$MODE" = "npm" ]; then
@@ -200,7 +200,7 @@ while [ $ELAPSED_WAIT -lt $TIMEOUT ]; do
     while IFS= read -r line; do
       [ -z "$line" ] && continue
       # Only print lines we haven't shown yet
-      if ! grep -qF "$line" <<< "$SEEN_VICTIM_LINES" 2>/dev/null; then
+      if ! grep -qFx "$line" <<< "$SEEN_VICTIM_LINES" 2>/dev/null; then
         info "  victim | $line"
         SEEN_VICTIM_LINES="${SEEN_VICTIM_LINES}${line}"$'\n'
       fi
@@ -211,7 +211,7 @@ while [ $ELAPSED_WAIT -lt $TIMEOUT ]; do
   C2_COUNT=$(docker compose exec -T mock-c2 python3 -c \
     "import json; d=json.load(open('/app/loot/loot.json')); print(len([e for e in d if 'WORM' in e.get('tag','') or 'flag' in str(e)]))" 2>/dev/null || echo "0")
 
-  if [ "$C2_COUNT" -gt "$BASELINE" ] 2>/dev/null; then
+  if [ "$C2_COUNT" -gt "$C2_THRESHOLD" ] 2>/dev/null; then
     WORM_HIT=true
     break
   fi

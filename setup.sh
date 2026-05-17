@@ -41,7 +41,7 @@ sleep 3
 
 wait_for "Verdaccio (npm registry)"  "http://verdaccio:4873/-/ping"
 wait_for "pypiserver (PyPI registry)" "http://pypiserver:8080/simple/"
-wait_for "mock-c2"                   "http://mock-c2:8888/v1/models"
+wait_for "mock-c2"                   "http://mock-c2:8888/health"
 wait_for "flag-server"               "http://flag-server:9999/health"
 wait_for_vault
 
