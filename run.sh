@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # ══════════════════════════════════════════════════════════════════════════════
-#  Supply Chain Attack Lab — Automated Runner
+#  Hackstral — Automated Runner
 #  Usage: bash run.sh --npm | --python
 # ══════════════════════════════════════════════════════════════════════════════
 
@@ -71,7 +71,7 @@ esac
 # ── Banner ─────────────────────────────────────────────────────────────────────
 clear
 echo ""
-echo -e "${BOLD}  Supply Chain Attack Lab — Automated Run${NC}"
+echo -e "${BOLD}  Hackstral — Automated Run${NC}"
 if [ "$MODE" = "npm" ]; then
   echo -e "  ${CYAN}Mode: npm postinstall worm${NC}  ${DIM}(skeleton-worm.js → safe-math)${NC}"
 else
@@ -192,7 +192,7 @@ while [ $ELAPSED_WAIT -lt $TIMEOUT ]; do
   # Check victim logs for new watcher activity (suppress empty/timestamp-only lines)
   VICTIM_LOG=$(docker compose logs --since "${ELAPSED_WAIT}s" victim 2>/dev/null \
     | grep -i "watcher\|NEW\|install\|import" \
-    | sed 's/.*supply-chain-lab-victim-1[[:space:]]*//' \
+    | sed 's/.*hackstral-victim-1[[:space:]]*//' \
     | sed 's/.*\[victim\][[:space:]]*//' \
     | grep -v '^[[:space:]]*$' || true)
 

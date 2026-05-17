@@ -129,7 +129,7 @@ docker compose exec -T attacker bash -c "
 # ── Done ──────────────────────────────────────────────────────────────────
 echo ""
 echo -e "${GREEN}╔══════════════════════════════════════════════════════════════════╗${NC}"
-echo -e "${GREEN}║          Supply Chain CTF Lab — Ready!  🏴                      ║${NC}"
+echo -e "${GREEN}║          Hackstral — Ready!  🏴                      ║${NC}"
 echo -e "${GREEN}╚══════════════════════════════════════════════════════════════════╝${NC}"
 echo ""
 echo -e "  ${CYAN}Registries${NC}"

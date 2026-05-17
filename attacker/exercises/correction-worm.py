@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 ╔══════════════════════════════════════════════════════════════════════════════╗
-║          Supply Chain CTF Lab — Correction Worm (Solution Reference)        ║
+║          Hackstral — Correction Worm (Solution Reference)        ║
 ╚══════════════════════════════════════════════════════════════════════════════╝
 
 This script is the reference answer for the Python worm exercise.
@@ -558,7 +558,7 @@ def print_summary(results):
 # ══════════════════════════════════════════════════════════════════════════════
 
 def main():
-    print(f"\n{BOLD}Supply Chain CTF Lab — Correction Worm{RESET}")
+    print(f"\n{BOLD}Hackstral — Correction Worm{RESET}")
     print(f"{DIM}Running as PID {os.getpid()} on {platform.node()}{RESET}")
 
     if platform.system() != "Linux":

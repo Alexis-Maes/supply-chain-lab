@@ -1,4 +1,4 @@
-# Supply Chain Attack Lab
+# Hackstral
 
 A hands-on Docker lab that reproduces a real-world supply chain attack against a private package registry. Participants write their own malicious packages to understand exactly how this attack works — in a fully isolated, airgapped environment.
 
@@ -241,7 +241,7 @@ make list-pypi    # packages in pypiserver
 ## Project Structure
 
 ```
-supply-chain-lab/
+hackstral/
 ├── Makefile                          # all lab commands
 ├── setup.sh                          # build + seed
 ├── reset.sh                          # full teardown + rebuild

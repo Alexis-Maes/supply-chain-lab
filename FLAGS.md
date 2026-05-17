@@ -1,4 +1,4 @@
-# CTF Flag Register — Supply Chain Attack Lab
+# CTF Flag Register — Hackstral
 
 11 flags hidden across 5 tiers. The worm in `packages/compromised-pypi/` is the solution.
 Run `curl http://localhost:8888/dump | python3 -m json.tool` after triggering the worm to see all collected flags.

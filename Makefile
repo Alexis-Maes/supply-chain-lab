@@ -1,5 +1,5 @@
 # ══════════════════════════════════════════════════════════════════════════════
-#  Supply Chain Attack Lab — Makefile
+#  Hackstral — Makefile
 #  Usage: make <target>
 # ══════════════════════════════════════════════════════════════════════════════
 
@@ -18,7 +18,7 @@ PYPI          := http://pypiserver:8080
 # ── Default target ─────────────────────────────────────────────────────────────
 help:
 	@echo ""
-	@echo "  Supply Chain Attack Lab"
+	@echo "  Hackstral"
 	@echo ""
 	@echo "  INFRASTRUCTURE"
 	@echo "    make setup            Premier lancement (build + seed)"
