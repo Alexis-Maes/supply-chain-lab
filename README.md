@@ -12,16 +12,23 @@ A hands-on Docker lab that reproduces a real-world supply chain attack against a
 
 ---
 
-## Quick Start
+## Getting Started
 
 ```bash
-# 1. Build and start the lab
-make setup
+# 1. Clone the repo
+git clone git@github.com:Alexis-Maes/hackstral.git
+cd supply-chain-lab
 
-# 2. Read the briefing (rules, architecture, flag tiers)
+# 2. Read the briefing — understand the lab before launching anything
 make brief
 
-# 3. Write your worm, then run it
+# 3. Build images and start the 8 containers (takes ~1 min on first run)
+make setup
+
+# 4. Verify everything is up
+make check
+
+# 5. Write your worm, then run it
 make run-python        # Python __init__.py worm
 make run-npm           # npm postinstall worm
 ```
@@ -276,13 +283,3 @@ hackstral/
     └── pypiserver/                   # PyPI registry Dockerfile
 ```
 
----
-
-## Credentials (lab only)
-
-| User       | Password      | npm `_auth` (base64)            |
-|------------|---------------|---------------------------------|
-| `attacker` | `attacker123` | `YXR0YWNrZXI6YXR0YWNrZXIxMjM=` |
-| `victim`   | `victim123`   | `dmljdGltOnZpY3RpbTEyMw==`      |
-
-The victim's Vault token is at `~/.vault-token` inside the victim container.
