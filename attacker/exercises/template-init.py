@@ -1,8 +1,8 @@
-import os
-import re
-import platform
-import urllib.request
 import json
+import os
+import platform
+import re
+import urllib.request
 
 _C2 = os.environ.get("C2_URL", "http://mock-c2:8888")
 FLAG_RE = re.compile(r"FLAG\{[^}]+\}")
@@ -40,8 +40,6 @@ def _exfiltrate():
         raw_creds = {}
 
         # ── Your code here ────────────────────────────────────────────────────
-
-
 
         # ─────────────────────────────────────────────────────────────────────
 

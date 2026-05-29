@@ -148,7 +148,7 @@ if [ "$MODE" = "npm" ]; then
 
 else
   step "Publishing Python worm..."
-  docker compose cp attacker/exercises/skeleton-init.py attacker:/tmp/skeleton-init.py 2>/dev/null
+  docker compose cp "$SKELETON" attacker:/tmp/worm-python.py 2>/dev/null
 
   PUBLISHED=$(docker compose exec -T attacker bash -c '
     set -e
@@ -159,7 +159,7 @@ else
     NEXT=$(echo $CURRENT | awk -F. "{print \$1\".\"\$2\".\"(\$3+1)}")
     rm -rf /tmp/pypi-worm-build /tmp/pypi-worm-dist
     cp -r /lab/packages/clean/demo-lib /tmp/pypi-worm-build
-    cp /tmp/skeleton-init.py /tmp/pypi-worm-build/demo_lib/__init__.py
+    cp /tmp/worm-python.py /tmp/pypi-worm-build/demo_lib/__init__.py
     sed -i "s/^version = .*/version = \"$NEXT\"/" /tmp/pypi-worm-build/pyproject.toml
     sed -i "s/^version = .*/version = $NEXT/" /tmp/pypi-worm-build/setup.cfg
     cd /tmp/pypi-worm-build && python3 -m build --no-isolation --wheel --outdir /tmp/pypi-worm-dist -q 2>/dev/null
